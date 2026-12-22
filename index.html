@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NexusKnox — Nguyễn Gia Linh (A1-K60, THPT Tùng Thiện). Personal technology portfolio." />
+  <meta name="theme-color" content="#090909" />
+  <title>NEXUSKNOX — Nguyễn Gia Linh</title>
+
+  <!-- Title Logo / Favicon -->
+  <link rel="icon" type="image/png" href="asset/image/logo/NexusKnoxlogo_transparent.png" />
+  <link rel="apple-touch-icon" href="asset/image/logo/NexusKnoxlogo_transparent.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link" data-i18n="skip">Chuyển đến nội dung chính</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ========================================================
+       HEADER — Edge-aligned Logo & Controls
+       ======================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="NexusKnox Home">
+        <img src="asset/image/logo/NexusKnoxlogo.png" alt="NexusKnox logo" class="brand-logo-img" width="38" height="38" />
+        <span class="brand-name">NEXUS<span>KNOX</span></span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" class="nav-link" data-i18n="nav_about">Giới thiệu</a></li>
+          <li><a href="#skills" class="nav-link" data-i18n="nav_skills">Kỹ năng</a></li>
+          <li><a href="#homelab" class="nav-link" data-i18n="nav_homelab">Homelab</a></li>
+          <li><a href="#achievements" class="nav-link" data-i18n="nav_achievements">Chứng chỉ</a></li>
+          <li><a href="#connect" class="nav-link" data-i18n="nav_connect">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language" title="English / Tiếng Việt">
+          <span id="langCurrent">VI</span>
+        </button>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Dark / Light">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#about"><span>01</span> <em style="font-style:normal;" data-i18n="nav_about">Giới thiệu</em></a>
+    <a href="#skills"><span>02</span> <em style="font-style:normal;" data-i18n="nav_skills">Kỹ năng</em></a>
+    <a href="#homelab"><span>03</span> <em style="font-style:normal;" data-i18n="nav_homelab">Homelab</em></a>
+    <a href="#achievements"><span>04</span> <em style="font-style:normal;" data-i18n="nav_achievements">Chứng chỉ</em></a>
+    <a href="#connect"><span>05</span> <em style="font-style:normal;" data-i18n="nav_connect">Liên hệ</em></a>
+  </div>
+
+  <main id="main">
+    <!-- ========================================================
+         HERO / SLIDER — asset/image/card/card-image.jpg (SINGLE USE)
+         ======================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_status">Khóa A1-K60 • THPT Tùng Thiện • Online</span>
+          </div>
+
+          <p class="hero-greeting reveal reveal-delay-1" data-i18n="hero_greeting">Xin chào, tôi là</p>
+
+          <h1 class="hero-title reveal reveal-delay-1">
+            <span class="line">NEXUS</span>
+            <span class="line outline">KNOX<span class="accent-text">.</span></span>
+          </h1>
+
+          <p class="hero-tagline reveal reveal-delay-2" data-i18n="hero_tagline">
+            Trải nghiệm số được kiến tạo bằng sự sáng tạo.
+          </p>
+
+          <div class="hero-actions reveal reveal-delay-3">
+            <a href="#skills" class="btn btn-primary">
+              <span data-i18n="hero_cta_skills">Khám phá Kỹ năng</span>
+              <span class="btn-icon" aria-hidden="true">→</span>
+            </a>
+            <a href="#connect" class="btn btn-ghost">
+              <span data-i18n="hero_cta_connect">Kết nối với tôi</span>
+            </a>
+          </div>
+
+          <div class="hero-meta reveal reveal-delay-3">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="meta_focus_label">Trọng tâm</span>
+              <span class="hero-meta-value" data-i18n="meta_focus_val">Web · Bảo mật · Mạng</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="meta_base_label">Khu vực</span>
+              <span class="hero-meta-value">Sơn Tây, HN // UTC+7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <article class="id-card" id="tiltCard" aria-label="NexusKnox portrait card">
+            <div class="id-card-sheen" aria-hidden="true"></div>
+            <div class="id-card-top">
+              <span class="id-card-chip">◆ ACCESS // PASS</span>
+              <span>A1-K60</span>
+            </div>
+
+            <div class="id-card-photo-wrap">
+              <img
+                src="asset/image/card/card-image.jpg"
+                alt="Nguyễn Gia Linh — NexusKnox"
+                class="id-card-photo"
+                width="854"
+                height="1280"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="id-card-photo-overlay">
+                <div>
+                  <div class="id-card-name">NEXUSKNOX</div>
+                  <div class="id-card-role">Nguyễn Gia Linh</div>
+                </div>
+                <span class="id-card-serial">#2010</span>
+              </div>
+            </div>
+
+            <div class="id-card-footer">
+              <div class="barcode" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span class="id-card-code">NXK // VERIFIED</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         MARQUEE
+         ======================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">NEXUSKNOX</span>
+        <span class="marquee-item">A1-K60</span>
+        <span class="marquee-item">THPT TÙNG THIỆN</span>
+        <span class="marquee-item">CYBERSECURITY</span>
+        <span class="marquee-item">WEB DEVELOPMENT</span>
+        <span class="marquee-item">LINUX &amp; NETWORKS</span>
+        <span class="marquee-item">AI AGENTS</span>
+        <span class="marquee-item">NEXUSKNOX</span>
+        <span class="marquee-item">A1-K60</span>
+        <span class="marquee-item">THPT TÙNG THIỆN</span>
+        <span class="marquee-item">CYBERSECURITY</span>
+        <span class="marquee-item">WEB DEVELOPMENT</span>
+        <span class="marquee-item">LINUX &amp; NETWORKS</span>
+        <span class="marquee-item">AI AGENTS</span>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         ABOUT ME — asset/image/card/image-about-me.png (SINGLE USE)
+         ======================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="about_tag">01 // Giới thiệu</span>
+          <h2 class="section-title" data-i18n="about_title">Hồ sơ &amp; Hành trình công nghệ.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-frame">
+              <span class="hud-corner hud-tl" aria-hidden="true"></span>
+              <span class="hud-corner hud-tr" aria-hidden="true"></span>
+              <div class="about-frame-grid" aria-hidden="true"></div>
+              <div class="about-watermark" aria-hidden="true">NXK</div>
+              <div class="about-portrait-wrap">
+                <img
+                  src="asset/image/card/image-about-me.png"
+                  alt="Nguyễn Gia Linh — NexusKnox About Me"
+                  class="about-portrait"
+                  width="1024"
+                  height="1535"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="about-telemetry">
+                <span>NODE: <strong>NEXUSKNOX</strong></span>
+                <span>A1-K60 · <strong>2010</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-body reveal reveal-delay-1">
+            <!-- Live Discord Sync Card (Lanyard WebSocket + REST API) -->
+            <div class="lanyard-card" id="lanyardCard">
+              <div class="lanyard-header">
+                <div class="lanyard-left">
+                  <div class="lanyard-avatar-wrap">
+                    <img
+                      id="lanyardAvatar"
+                      src="asset/image/logo/NexusKnoxlogo.png"
+                      alt="Discord avatar"
+                      class="lanyard-avatar"
+                      width="56"
+                      height="56"
+                    />
+                    <span class="lanyard-status-dot offline" id="lanyardStatusDot" aria-label="Discord status"></span>
+                  </div>
+                  <div class="lanyard-meta">
+                    <div class="lanyard-name-row">
+                      <a href="https://discord.com/users/1398218604507299912" target="_blank" rel="noopener noreferrer" class="lanyard-name" id="lanyardName">NexusKnox</a>
+                      <span class="lanyard-badge offline" id="lanyardBadge">OFFLINE</span>
+                    </div>
+                    <div class="lanyard-sub-row">
+                      <span class="lanyard-username" id="lanyardUsername">@1398218604507299912</span>
+                      <span class="lanyard-platforms" id="lanyardPlatforms" aria-label="Active platforms"></span>
+                    </div>
+                    <div class="lanyard-custom" id="lanyardCustom"></div>
+                  </div>
+                </div>
+                <div class="lanyard-right">
+                  <a href="https://discord.com/users/1398218604507299912" target="_blank" rel="noopener noreferrer" class="copy-id-btn">Discord ↗</a>
+                  <button type="button" class="copy-id-btn" id="copyIdBtn" data-i18n="copy_id">Sao chép ID</button>
+                </div>
+              </div>
+
+              <!-- Live Activity / Spotify Panel (auto-shown when active) -->
+              <div class="lanyard-activity-box is-hidden" id="lanyardActivityBox">
+                <img id="lanyardActivityImg" class="lanyard-activity-img is-hidden" alt="Activity artwork" width="52" height="52" />
+                <div class="lanyard-activity-info">
+                  <div class="lanyard-activity-kind" id="lanyardActivityKind">ACTIVITY</div>
+                  <div class="lanyard-activity-title" id="lanyardActivityTitle"></div>
+                  <div class="lanyard-activity-sub" id="lanyardActivitySub"></div>
+                  <div class="lanyard-progress is-hidden" id="lanyardProgress">
+                    <div class="lanyard-progress-bar" id="lanyardProgressBar"></div>
+                  </div>
+                </div>
+                <span class="lanyard-timer" id="lanyardTimer"></span>
+              </div>
+
+              <div class="lanyard-footer">
+                <span class="lanyard-sync-dot" id="lanyardSyncDot"></span>
+                <span class="lanyard-sync-text" id="lanyardSyncText">Lanyard API · Syncing Discord...</span>
+              </div>
+            </div>
+
+            <!-- Bilingual Quote -->
+            <blockquote class="about-quote">
+              <strong>“Turning Curiosity into Code, Ideas into Innovation, and Challenges into Solutions.”</strong>
+              <em>Biến sự tò mò thành dòng code, ý tưởng thành đổi mới và thử thách thành giải pháp.</em>
+            </blockquote>
+
+            <p class="about-text">
+              Tôi là <strong>Nguyễn Gia Linh</strong>, học sinh lớp <strong>A1-K60 (năm sinh 2010)</strong> tại <strong>THPT Tùng Thiện</strong>. Tôi bắt đầu hành trình với công nghệ từ niềm tò mò về cách thế giới kỹ thuật số vận hành — từ những dòng code, cách Internet kết nối mọi người, đến cách các hệ thống máy tính hoạt động phía sau những nền tảng hiện đại.
+            </p>
+
+            <p class="about-text">
+              Với niềm đam mê dành cho <strong>lập trình, an toàn thông tin, Linux và mạng máy tính</strong>, tôi không ngừng khám phá và trau dồi kiến thức qua nhiều lĩnh vực. Từ phát triển web với HTML, CSS, JavaScript đến tìm hiểu C++, Python và kiến trúc hệ thống, tôi luôn xem mỗi thử thách là một cơ hội để học hỏi và hoàn thiện tư duy kỹ thuật.
+            </p>
+
+            <p class="about-text">
+              Đối với tôi, công nghệ không chỉ là những dòng code hay công cụ giải quyết vấn đề, mà còn là sự kết hợp giữa tư duy logic, sáng tạo và khả năng biến ý tưởng thành hiện thực. Tôi hướng đến việc xây dựng những sản phẩm có giá trị, tìm hiểu sâu hơn về thế giới an ninh mạng và từng bước phát triển bản thân trên hành trình trở thành một kỹ sư công nghệ.
+            </p>
+
+            <p class="about-closing">
+              My journey is not just about learning technology — it's about understanding it, building with it, and shaping what comes next.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SKILLS & AREAS OF INTEREST (WITH LOGOS)
+         ======================================================== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="skills_tag">02 // Đam mê &amp; Năng lực</span>
+          <h2 class="section-title" data-i18n="skills_title">Kỹ năng &amp; Lĩnh vực quan tâm.</h2>
+          <p class="section-desc" data-i18n="skills_desc">
+            Những công nghệ, công cụ và lĩnh vực cốt lõi mà tôi đang rèn luyện và khám phá mỗi ngày.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <span class="skill-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3 class="skill-title" data-i18n="s1_title">Lập trình</h3>
+            </div>
+            <p class="skill-desc" data-i18n="s1_desc">Giải quyết vấn đề, tư duy logic và thuật toán với nền tảng vững chắc.</p>
+            <div class="skill-tags">
+              <span class="tag">C++</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal reveal-delay-1">
+            <div class="skill-head">
+              <span class="skill-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+              <h3 class="skill-title" data-i18n="s2_title">Phát triển Website</h3>
+            </div>
+            <p class="skill-desc" data-i18n="s2_desc">Thiết kế và xây dựng giao diện web tối giản, phản hồi mượt mà trên mọi thiết bị.</p>
+            <div class="skill-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal reveal-delay-2">
+            <div class="skill-head">
+              <span class="skill-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <h3 class="skill-title" data-i18n="s3_title">An toàn thông tin</h3>
+            </div>
+            <p class="skill-desc" data-i18n="s3_desc">Rèn luyện tư duy bảo mật, kiến thức an toàn cơ bản và thử thách CTF.</p>
+            <div class="skill-tags">
+              <span class="tag" data-i18n="s3_tag1">Bảo mật cơ bản</span>
+              <span class="tag">CTF</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-head">
+              <span class="skill-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="3"></circle>
+                  <circle cx="5" cy="19" r="3"></circle>
+                  <circle cx="19" cy="19" r="3"></circle>
+                  <line x1="10.5" y1="7.5" x2="6.5" y2="16.5"></line>
+                  <line x1="13.5" y1="7.5" x2="17.5" y2="16.5"></line>
+                </svg>
+              </span>
+              <h3 class="skill-title" data-i18n="s4_title">Mạng máy tính</h3>
+            </div>
+            <p class="skill-desc" data-i18n="s4_desc">Hiểu rõ các giao thức cốt lõi, định tuyến tên miền và truyền thông web.</p>
+            <div class="skill-tags">
+              <span class="tag">TCP/IP</span>
+              <span class="tag">DNS</span>
+              <span class="tag">HTTP/HTTPS</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal reveal-delay-1">
+            <div class="skill-head">
+              <span class="skill-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </span>
+              <h3 class="skill-title" data-i18n="s5_title">Hệ điều hành</h3>
+            </div>
+            <p class="skill-desc" data-i18n="s5_desc">Làm việc thành thạo trên các bản phân phối Linux bảo mật và môi trường Windows.</p>
+            <div class="skill-tags">
+              <span class="tag">Kali Linux</span>
+              <span class="tag">Windows</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal reveal-delay-2">
+            <div class="skill-head">
+              <span class="skill-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <path d="M12 7v4"></path>
+                  <line x1="8" y1="16" x2="8" y2="16.01"></line>
+                  <line x1="16" y1="16" x2="16" y2="16.01"></line>
+                </svg>
+              </span>
+              <h3 class="skill-title" data-i18n="s6_title">AI Agent</h3>
+            </div>
+            <p class="skill-desc" data-i18n="s6_desc">Ứng dụng quy trình AI Agent hiện đại để tăng tốc học tập, thử nghiệm và lập trình.</p>
+            <div class="skill-tags">
+              <span class="tag">Antigravity</span>
+              <span class="tag">Codex</span>
+              <span class="tag">Claude</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="interests-block reveal">
+          <div class="interests-header">
+            <h3 class="interests-title" data-i18n="interests_title">Lĩnh vực quan tâm</h3>
+            <span class="interests-sub" data-i18n="interests_sub">ĐỊNH HƯỚNG // 07</span>
+          </div>
+          <div class="interests-grid">
+            <span class="interest-pill" data-i18n="int_1">Lập trình</span>
+            <span class="interest-pill" data-i18n="int_2">An toàn thông tin</span>
+            <span class="interest-pill">DevSecOps</span>
+            <span class="interest-pill" data-i18n="int_4">Bảo mật Cloud</span>
+            <span class="interest-pill" data-i18n="int_5">Kỹ thuật mạng</span>
+            <span class="interest-pill" data-i18n="int_6">Kiến trúc hệ thống</span>
+            <span class="interest-pill" data-i18n="int_7">Thử nghiệm công nghệ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         HOMELAB — DETAILED HARDWARE SPECS
+         ======================================================== -->
+    <section class="section" id="homelab">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="homelab_tag">03 // Homelab</span>
+          <h2 class="section-title" data-i18n="homelab_title">Cấu hình máy cá nhân.</h2>
+          <p class="section-desc" data-i18n="homelab_desc">
+            Môi trường làm việc, lập trình và thực hành hệ thống hằng ngày của tôi.
+          </p>
+        </div>
+
+        <article class="homelab-card reveal">
+          <div class="homelab-top">
+            <div class="homelab-node">
+              <span class="homelab-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </span>
+              <div>
+                <h3 class="homelab-name">Personal Computer</h3>
+                <p class="homelab-role" data-i18n="homelab_role">Workstation chính // Lab &amp; Coding</p>
+              </div>
+            </div>
+            <span class="homelab-status">● Active</span>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_cpu">Vi xử lý (CPU)</span>
+              <span class="spec-value">Intel Core i7-4790K</span>
+              <span class="spec-detail">4 Cores / 8 Threads · Haswell</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_ram">Bộ nhớ (RAM)</span>
+              <span class="spec-value">12GB DDR3 Memory</span>
+              <span class="spec-detail">Desktop DDR3 Configuration</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_os">Hệ điều hành (OS)</span>
+              <span class="spec-value">Windows 10 Home</span>
+              <span class="spec-detail">Primary Host Environment</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_mb">Bo mạch chủ (Mainboard)</span>
+              <span class="spec-value">ASRock H81M</span>
+              <span class="spec-detail">LGA 1150 · Micro-ATX</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CERTIFICATES — HORIZONTAL FILTER BAR + LIMIT 6 + LOAD MORE
+         ======================================================== -->
+    <section class="section section-alt" id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="ach_tag">04 // Chứng chỉ &amp; Thành tích</span>
+          <h2 class="section-title" data-i18n="ach_title">Chứng chỉ &amp; Cột mốc.</h2>
+        </div>
+
+        <!-- Single-line Horizontal Track Bar with Prev/Next Arrows -->
+        <div class="cert-bar-wrap reveal">
+          <button type="button" class="cert-nav-btn" id="certPrev" aria-label="Previous category">‹</button>
+          <div class="cert-tabs" id="certTabs" role="tablist" aria-label="Certificate categories">
+            <button type="button" class="cert-tab is-active" data-cert-filter="all" role="tab" aria-selected="true" data-i18n="cert_all">Tất cả</button>
+            <button type="button" class="cert-tab" data-cert-filter="robots-ai" role="tab" aria-selected="false">Robots &amp; AI</button>
+            <button type="button" class="cert-tab" data-cert-filter="websites" role="tab" aria-selected="false">Websites</button>
+            <button type="button" class="cert-tab" data-cert-filter="network" role="tab" aria-selected="false">Network &amp; Systems</button>
+            <button type="button" class="cert-tab" data-cert-filter="cybersecurity" role="tab" aria-selected="false">Cybersecurity</button>
+          </div>
+          <button type="button" class="cert-nav-btn" id="certNext" aria-label="Next category">›</button>
+        </div>
+
+        <div class="cert-grid" id="certGrid">
+          <!-- Real Certificate from asset/image/certificate/ef838c24d76a54340d7b.jpg -->
+          <article class="cert-card reveal" data-cert-cat="robots-ai">
+            <div class="cert-media">
+              <img
+                src="asset/image/certificate/ef838c24d76a54340d7b.jpg"
+                alt="Certificate of Appreciation — The Think Tank"
+                width="508"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Robots &amp; AI</span>
+              <h3 class="cert-title">Certificate of Appreciation — The Think Tank</h3>
+              <p class="cert-issuer">The Triwizard Challenge · Vietnam STEAM Union</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal" data-cert-cat="websites">
+            <div class="cert-media">
+              <span class="cert-placeholder" data-i18n="cert_upcoming">Đang cập nhật</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Websites</span>
+              <h3 class="cert-title" data-i18n="cert_slot_web">Chứng chỉ Web Development</h3>
+              <p class="cert-issuer" data-i18n="cert_slot_desc">HTML · CSS · JavaScript</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal" data-cert-cat="network">
+            <div class="cert-media">
+              <span class="cert-placeholder" data-i18n="cert_upcoming">Đang cập nhật</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Network &amp; Systems</span>
+              <h3 class="cert-title" data-i18n="cert_slot_net">Chứng chỉ Mạng &amp; Hệ thống</h3>
+              <p class="cert-issuer">TCP/IP · DNS · HTTP/HTTPS</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal" data-cert-cat="cybersecurity">
+            <div class="cert-media">
+              <span class="cert-placeholder" data-i18n="cert_upcoming">Đang cập nhật</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Cybersecurity</span>
+              <h3 class="cert-title" data-i18n="cert_slot_sec">Chứng chỉ An toàn thông tin</h3>
+              <p class="cert-issuer">Basic Security · CTF</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal" data-cert-cat="robots-ai">
+            <div class="cert-media">
+              <span class="cert-placeholder" data-i18n="cert_upcoming">Đang cập nhật</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Robots &amp; AI</span>
+              <h3 class="cert-title" data-i18n="cert_slot_ai">Cột mốc AI Agent &amp; Automation</h3>
+              <p class="cert-issuer">Antigravity · Codex · Claude</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal" data-cert-cat="network">
+            <div class="cert-media">
+              <span class="cert-placeholder" data-i18n="cert_upcoming">Đang cập nhật</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Network &amp; Systems</span>
+              <h3 class="cert-title" data-i18n="cert_slot_linux">Thực hành Linux &amp; Windows</h3>
+              <p class="cert-issuer">Kali Linux · Windows 10 Home</p>
+            </div>
+          </article>
+
+          <!-- Item 7+ (revealed by "Xem thêm" button) -->
+          <article class="cert-card reveal" data-cert-cat="cybersecurity">
+            <div class="cert-media">
+              <span class="cert-placeholder" data-i18n="cert_upcoming">Đang cập nhật</span>
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Cybersecurity</span>
+              <h3 class="cert-title" data-i18n="cert_slot_ctf">Thành tích CTF &amp; Security Labs</h3>
+              <p class="cert-issuer">Hands-on Challenges</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cert-more-wrap" id="certMoreWrap">
+          <button type="button" class="btn btn-ghost" id="certMoreBtn" data-i18n="cert_more">Xem thêm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CONTACT — 5 EQUAL CARDS (3 LINES EACH)
+         ======================================================== -->
+    <section class="section" id="connect">
+      <div class="container">
+        <div class="connect-panel reveal">
+          <div class="section-header">
+            <span class="section-tag" data-i18n="connect_tag">05 // Liên hệ</span>
+            <h2 class="section-title" data-i18n="connect_title">Kết nối với tôi trên mạng!</h2>
+          </div>
+
+          <div class="social-grid">
+            <a href="mailto:linhgianguyen17@gmail.com" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <span class="social-name">Email</span>
+              <span class="social-handle">@linhgianguyen17</span>
+            </a>
+
+            <a href="https://www.facebook.com/NexusKnox.DevSecOps/" target="_blank" rel="noopener noreferrer" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+              </span>
+              <span class="social-name">Facebook</span>
+              <span class="social-handle">@NexusKnox.DevSecOps</span>
+            </a>
+
+            <a href="https://www.instagram.com/nexusknox.devsecops/" target="_blank" rel="noopener noreferrer" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <span class="social-name">Instagram</span>
+              <span class="social-handle">@nexusknox.devsecops</span>
+            </a>
+
+            <a href="https://discord.com/users/1398218604507299912" target="_blank" rel="noopener noreferrer" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </span>
+              <span class="social-name">Discord</span>
+              <span class="social-handle">@NexusKnox.DevSecOps</span>
+            </a>
+
+            <a href="https://github.com/linhgianguyen17-art" target="_blank" rel="noopener noreferrer" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </span>
+              <span class="social-name">GitHub</span>
+              <span class="social-handle">@linhgianguyen17-art</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       FOOTER (no logo, no top button)
+       ======================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 NexusKnox — Build. Create. Connect.</p>
+      <span class="footer-origin">Made in Sơn Tây, Hà Nội 🐺</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
