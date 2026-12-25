@@ -484,6 +484,11 @@
               <span class="spec-detail">4 Cores / 8 Threads · Haswell</span>
             </div>
             <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_gpu">Card đồ họa (GPU)</span>
+              <span class="spec-value">NVIDIA GeForce GTX 750 Ti</span>
+              <span class="spec-detail">2GB GDDR5 · Maxwell</span>
+            </div>
+            <div class="spec-item">
               <span class="spec-label" data-i18n="spec_ram">Bộ nhớ (RAM)</span>
               <span class="spec-value">12GB DDR3 Memory</span>
               <span class="spec-detail">Desktop DDR3 Configuration</span>
@@ -527,8 +532,18 @@
         </div>
 
         <div class="cert-grid" id="certGrid">
-          <!-- Real Certificate from asset/image/certificate/ef838c24d76a54340d7b.jpg -->
-          <article class="cert-card reveal" data-cert-cat="robots-ai">
+          <!-- Real Certificate 1: Vietnam STEAM Union -->
+          <article
+            class="cert-card reveal"
+            data-cert-cat="robots-ai"
+            data-cert-type="image"
+            data-cert-src="asset/image/certificate/ef838c24d76a54340d7b.jpg"
+            data-cert-title="Certificate of Appreciation — The Think Tank"
+            data-cert-issuer="The Triwizard Challenge · Vietnam STEAM Union"
+            tabindex="0"
+            role="button"
+            aria-label="Zoom certificate: Certificate of Appreciation — The Think Tank"
+          >
             <div class="cert-media">
               <img
                 src="asset/image/certificate/ef838c24d76a54340d7b.jpg"
@@ -543,6 +558,42 @@
               <span class="cert-cat">Robots &amp; AI</span>
               <h3 class="cert-title">Certificate of Appreciation — The Think Tank</h3>
               <p class="cert-issuer">The Triwizard Challenge · Vietnam STEAM Union</p>
+            </div>
+          </article>
+
+          <!-- Real Certificate 2: Anthropic / Claude Academy -->
+          <article
+            class="cert-card reveal"
+            data-cert-cat="robots-ai"
+            data-cert-type="pdf"
+            data-cert-src="asset/image/certificate/claude-academy-badge-ai-fluency-framework-foundations.pdf"
+            data-cert-title="AI Fluency: Framework and foundations"
+            data-cert-issuer="Claude Academy (Anthropic) · Dec 25, 2026"
+            data-cert-verify="https://academy.claude.com/verify/872ae4d32b31de6384bfa6667eb30053"
+            tabindex="0"
+            role="button"
+            aria-label="View certificate: AI Fluency: Framework and foundations — Claude Academy"
+          >
+            <div class="cert-media">
+              <iframe
+                src="asset/image/certificate/claude-academy-badge-ai-fluency-framework-foundations.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                title="AI Fluency: Framework and foundations — Claude Academy"
+                class="cert-pdf-preview"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="cert-body">
+              <span class="cert-cat">Robots &amp; AI</span>
+              <h3 class="cert-title">AI Fluency: Framework and foundations</h3>
+              <p class="cert-issuer">Claude Academy (Anthropic) · Dec 25, 2026</p>
+              <a
+                href="https://academy.claude.com/verify/872ae4d32b31de6384bfa6667eb30053"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cert-verify-link"
+                onclick="event.stopPropagation();"
+                data-i18n="cert_verify"
+              >Xác minh chứng chỉ ↗</a>
             </div>
           </article>
 
@@ -576,17 +627,6 @@
               <span class="cert-cat">Cybersecurity</span>
               <h3 class="cert-title" data-i18n="cert_slot_sec">Chứng chỉ An toàn thông tin</h3>
               <p class="cert-issuer">Basic Security · CTF</p>
-            </div>
-          </article>
-
-          <article class="cert-card reveal" data-cert-cat="robots-ai">
-            <div class="cert-media">
-              <span class="cert-placeholder" data-i18n="cert_upcoming">Đang cập nhật</span>
-            </div>
-            <div class="cert-body">
-              <span class="cert-cat">Robots &amp; AI</span>
-              <h3 class="cert-title" data-i18n="cert_slot_ai">Cột mốc AI Agent &amp; Automation</h3>
-              <p class="cert-issuer">Antigravity · Codex · Claude</p>
             </div>
           </article>
 
@@ -699,6 +739,28 @@
       <span class="footer-origin">Made in Sơn Tây, Hà Nội 🐺</span>
     </div>
   </footer>
+
+  <!-- Certificate Lightbox / Zoom Modal -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" aria-hidden="true">
+    <div class="cert-modal-backdrop" data-close-cert-modal></div>
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-bar">
+        <div class="cert-modal-meta">
+          <h3 class="cert-modal-title" id="certModalTitle">Certificate</h3>
+          <span class="cert-modal-sub" id="certModalSub"></span>
+        </div>
+        <div class="cert-modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="cert-modal-btn is-hidden" id="certModalVerify" data-i18n="cert_verify">Xác minh ↗</a>
+          <button type="button" class="cert-modal-btn is-hidden" id="certZoomBtn" data-i18n="cert_zoom_in">Phóng to</button>
+          <button type="button" class="cert-modal-btn" data-close-cert-modal aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="cert-modal-stage" id="certModalStage">
+        <img id="certModalImg" class="cert-modal-img is-hidden" alt="Certificate preview" />
+        <iframe id="certModalPdf" class="cert-modal-pdf is-hidden" title="Certificate PDF viewer"></iframe>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -6,6 +6,18 @@
 (() => {
   'use strict';
 
+  // Always start at the top (prevent browser jump to #homelab or cached scroll)
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+  if (window.location.hash) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  window.addEventListener('pageshow', () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  });
+
   const DISCORD_ID = '1398218604507299912';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
@@ -63,6 +75,7 @@
       homelab_desc: 'Môi trường làm việc, lập trình và thực hành hệ thống hằng ngày của tôi.',
       homelab_role: 'Workstation chính // Lab & Coding',
       spec_cpu: 'Vi xử lý (CPU)',
+      spec_gpu: 'Card đồ họa (GPU)',
       spec_ram: 'Bộ nhớ (RAM)',
       spec_os: 'Hệ điều hành (OS)',
       spec_mb: 'Bo mạch chủ (Mainboard)',
@@ -79,6 +92,9 @@
       cert_slot_ctf: 'Thành tích CTF & Security Labs',
       cert_more: 'Xem thêm',
       cert_less: 'Thu gọn',
+      cert_verify: 'Xác minh chứng chỉ ↗',
+      cert_zoom_in: 'Phóng to',
+      cert_zoom_out: 'Thu nhỏ',
       connect_tag: '05 // Liên hệ',
       connect_title: 'Kết nối với tôi trên mạng.',
       toast_lang: 'Đã chuyển sang Tiếng Việt',
@@ -134,6 +150,7 @@
       homelab_desc: 'My daily workstation for coding, experimentation, and system practice.',
       homelab_role: 'Primary Workstation // Lab & Coding',
       spec_cpu: 'Processor (CPU)',
+      spec_gpu: 'Graphics (GPU)',
       spec_ram: 'Memory (RAM)',
       spec_os: 'Operating System (OS)',
       spec_mb: 'Motherboard',
@@ -150,6 +167,9 @@
       cert_slot_ctf: 'CTF & Security Labs',
       cert_more: 'Show More',
       cert_less: 'Show Less',
+      cert_verify: 'Verify Badge ↗',
+      cert_zoom_in: 'Zoom In',
+      cert_zoom_out: 'Zoom Out',
       connect_tag: '05 // Contact',
       connect_title: 'Find me across the network.',
       toast_lang: 'Language switched to English',
@@ -617,6 +637,100 @@
     } catch (_) {
       showToast(dict.toast_copy_fail);
     }
+  });
+
+  /* ----------------------------------------------------------
+     10. CERTIFICATE LIGHTBOX / ZOOM MODAL
+     ---------------------------------------------------------- */
+  const certModal = document.getElementById('certModal');
+  const certModalTitle = document.getElementById('certModalTitle');
+  const certModalSub = document.getElementById('certModalSub');
+  const certModalVerify = document.getElementById('certModalVerify');
+  const certZoomBtn = document.getElementById('certZoomBtn');
+  const certModalImg = document.getElementById('certModalImg');
+  const certModalPdf = document.getElementById('certModalPdf');
+
+  const setCertZoom = (zoomed) => {
+    if (!certModalImg || !certZoomBtn) return;
+    certModalImg.classList.toggle('is-zoomed', zoomed);
+    certZoomBtn.textContent = zoomed ? I18N[currentLang].cert_zoom_out : I18N[currentLang].cert_zoom_in;
+  };
+
+  const openCertModal = (card) => {
+    const src = card.dataset.certSrc;
+    const type = card.dataset.certType || 'image';
+    if (!src || !certModal) return;
+
+    if (certModalTitle) certModalTitle.textContent = card.dataset.certTitle || 'Certificate';
+    if (certModalSub) certModalSub.textContent = card.dataset.certIssuer || '';
+
+    const verifyUrl = card.dataset.certVerify;
+    if (certModalVerify) {
+      if (verifyUrl) {
+        certModalVerify.href = verifyUrl;
+        certModalVerify.classList.remove('is-hidden');
+      } else {
+        certModalVerify.classList.add('is-hidden');
+      }
+    }
+
+    setCertZoom(false);
+    if (type === 'pdf') {
+      certModalImg?.classList.add('is-hidden');
+      certZoomBtn?.classList.add('is-hidden');
+      if (certModalPdf) {
+        certModalPdf.src = `${src}#view=FitH`;
+        certModalPdf.classList.remove('is-hidden');
+      }
+    } else {
+      certModalPdf?.classList.add('is-hidden');
+      if (certModalPdf) certModalPdf.src = '';
+      certZoomBtn?.classList.remove('is-hidden');
+      if (certModalImg) {
+        certModalImg.src = src;
+        certModalImg.alt = card.dataset.certTitle || 'Certificate';
+        certModalImg.classList.remove('is-hidden');
+      }
+    }
+
+    certModal.classList.add('is-open');
+    certModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeCertModal = () => {
+    if (!certModal || !certModal.classList.contains('is-open')) return;
+    certModal.classList.remove('is-open');
+    certModal.setAttribute('aria-hidden', 'true');
+    if (certModalPdf) certModalPdf.src = '';
+    setCertZoom(false);
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('.cert-card[data-cert-src]').forEach((card) => {
+    card.addEventListener('click', () => openCertModal(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCertModal(card);
+      }
+    });
+  });
+
+  certZoomBtn?.addEventListener('click', () => {
+    setCertZoom(!certModalImg?.classList.contains('is-zoomed'));
+  });
+
+  certModalImg?.addEventListener('click', () => {
+    setCertZoom(!certModalImg.classList.contains('is-zoomed'));
+  });
+
+  certModal?.querySelectorAll('[data-close-cert-modal]').forEach((el) => {
+    el.addEventListener('click', closeCertModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCertModal();
   });
 
   const toast = document.getElementById('toast');
