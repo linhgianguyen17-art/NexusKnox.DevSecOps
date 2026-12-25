@@ -1769,34 +1769,47 @@ h1, h2, h3, h4 {
 
 .cert-modal-btn.is-hidden { display: none; }
 
+.cert-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.cert-zoom-group.is-hidden { display: none; }
+.cert-zoom-step { width: 34px; padding: 0; font-size: 1rem; }
+.cert-zoom-level { min-width: 58px; justify-content: center; }
+
 .cert-modal-stage {
+  position: relative;
   flex: 1;
-  min-height: 320px;
-  max-height: calc(92vh - 76px);
-  overflow: auto;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
+  min-height: 360px;
+  height: min(76vh, 720px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #0a0a0c;
+  user-select: none;
+  touch-action: none;
 }
 
 .cert-modal-img {
-  max-width: 100%;
-  max-height: calc(92vh - 110px);
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   cursor: zoom-in;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center center;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.cert-modal-img.is-zoomed {
-  max-width: none;
-  max-height: none;
-  width: 165%;
-  cursor: zoom-out;
+.cert-modal-img.can-pan {
+  cursor: grab;
+}
+
+.cert-modal-img.is-dragging {
+  cursor: grabbing;
 }
 
 .cert-modal-img.is-hidden,

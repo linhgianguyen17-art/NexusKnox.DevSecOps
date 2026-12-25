@@ -532,12 +532,12 @@
         </div>
 
         <div class="cert-grid" id="certGrid">
-          <!-- Real Certificate 1: Vietnam STEAM Union -->
+          <!-- Real Certificate 1: Vietnam STEAM Union (upscaled & sharpened) -->
           <article
             class="cert-card reveal"
             data-cert-cat="robots-ai"
             data-cert-type="image"
-            data-cert-src="asset/image/certificate/ef838c24d76a54340d7b.jpg"
+            data-cert-src="asset/image/certificate/certificate-of-appreciation.png"
             data-cert-title="Certificate of Appreciation — The Think Tank"
             data-cert-issuer="The Triwizard Challenge · Vietnam STEAM Union"
             tabindex="0"
@@ -546,10 +546,10 @@
           >
             <div class="cert-media">
               <img
-                src="asset/image/certificate/ef838c24d76a54340d7b.jpg"
+                src="asset/image/certificate/certificate-of-appreciation.png"
                 alt="Certificate of Appreciation — The Think Tank"
-                width="508"
-                height="360"
+                width="3840"
+                height="2721"
                 loading="lazy"
                 decoding="async"
               />
@@ -561,26 +561,28 @@
             </div>
           </article>
 
-          <!-- Real Certificate 2: Anthropic / Claude Academy -->
+          <!-- Real Certificate 2: Anthropic / Claude Academy (PNG) -->
           <article
             class="cert-card reveal"
             data-cert-cat="robots-ai"
-            data-cert-type="pdf"
-            data-cert-src="asset/image/certificate/claude-academy-badge-ai-fluency-framework-foundations.pdf"
+            data-cert-type="image"
+            data-cert-src="asset/image/certificate/claude-academy-badge-ai-fluency-framework-foundations.png"
             data-cert-title="AI Fluency: Framework and foundations"
             data-cert-issuer="Claude Academy (Anthropic) · Dec 25, 2026"
             data-cert-verify="https://academy.claude.com/verify/872ae4d32b31de6384bfa6667eb30053"
             tabindex="0"
             role="button"
-            aria-label="View certificate: AI Fluency: Framework and foundations — Claude Academy"
+            aria-label="Zoom certificate: AI Fluency: Framework and foundations — Claude Academy"
           >
             <div class="cert-media">
-              <iframe
-                src="asset/image/certificate/claude-academy-badge-ai-fluency-framework-foundations.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
-                title="AI Fluency: Framework and foundations — Claude Academy"
-                class="cert-pdf-preview"
+              <img
+                src="asset/image/certificate/claude-academy-badge-ai-fluency-framework-foundations.png"
+                alt="AI Fluency: Framework and foundations — Claude Academy"
+                width="1600"
+                height="1172"
                 loading="lazy"
-              ></iframe>
+                decoding="async"
+              />
             </div>
             <div class="cert-body">
               <span class="cert-cat">Robots &amp; AI</span>
@@ -751,12 +753,16 @@
         </div>
         <div class="cert-modal-actions">
           <a href="#" target="_blank" rel="noopener noreferrer" class="cert-modal-btn is-hidden" id="certModalVerify" data-i18n="cert_verify">Xác minh ↗</a>
-          <button type="button" class="cert-modal-btn is-hidden" id="certZoomBtn" data-i18n="cert_zoom_in">Phóng to</button>
+          <div class="cert-zoom-group" id="certZoomGroup">
+            <button type="button" class="cert-modal-btn cert-zoom-step" id="certZoomOut" aria-label="Zoom out">−</button>
+            <button type="button" class="cert-modal-btn cert-zoom-level" id="certZoomReset" title="Reset zoom">100%</button>
+            <button type="button" class="cert-modal-btn cert-zoom-step" id="certZoomIn" aria-label="Zoom in">+</button>
+          </div>
           <button type="button" class="cert-modal-btn" data-close-cert-modal aria-label="Close">×</button>
         </div>
       </div>
       <div class="cert-modal-stage" id="certModalStage">
-        <img id="certModalImg" class="cert-modal-img is-hidden" alt="Certificate preview" />
+        <img id="certModalImg" class="cert-modal-img is-hidden" alt="Certificate preview" draggable="false" />
         <iframe id="certModalPdf" class="cert-modal-pdf is-hidden" title="Certificate PDF viewer"></iframe>
       </div>
     </div>

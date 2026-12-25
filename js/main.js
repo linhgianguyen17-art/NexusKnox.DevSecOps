@@ -640,20 +640,77 @@
   });
 
   /* ----------------------------------------------------------
-     10. CERTIFICATE LIGHTBOX / ZOOM MODAL
+     10. CERTIFICATE LIGHTBOX — ZALO-WEB CURSOR-ANCHORED ZOOM
      ---------------------------------------------------------- */
   const certModal = document.getElementById('certModal');
+  const certModalStage = document.getElementById('certModalStage');
   const certModalTitle = document.getElementById('certModalTitle');
   const certModalSub = document.getElementById('certModalSub');
   const certModalVerify = document.getElementById('certModalVerify');
-  const certZoomBtn = document.getElementById('certZoomBtn');
+  const certZoomGroup = document.getElementById('certZoomGroup');
+  const certZoomIn = document.getElementById('certZoomIn');
+  const certZoomOut = document.getElementById('certZoomOut');
+  const certZoomReset = document.getElementById('certZoomReset');
   const certModalImg = document.getElementById('certModalImg');
   const certModalPdf = document.getElementById('certModalPdf');
 
-  const setCertZoom = (zoomed) => {
-    if (!certModalImg || !certZoomBtn) return;
-    certModalImg.classList.toggle('is-zoomed', zoomed);
-    certZoomBtn.textContent = zoomed ? I18N[currentLang].cert_zoom_out : I18N[currentLang].cert_zoom_in;
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 4;
+  let zScale = 1;
+  let zTx = 0;
+  let zTy = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragStartTx = 0;
+  let dragStartTy = 0;
+
+  const clampPan = () => {
+    if (!certModalStage || !certModalImg || zScale <= 1) {
+      zTx = 0;
+      zTy = 0;
+      return;
+    }
+    const sw = certModalStage.clientWidth;
+    const sh = certModalStage.clientHeight;
+    const bw = certModalImg.offsetWidth * zScale;
+    const bh = certModalImg.offsetHeight * zScale;
+    const maxTx = Math.max(0, (bw - sw) / 2 + 40);
+    const maxTy = Math.max(0, (bh - sh) / 2 + 40);
+    zTx = Math.max(-maxTx, Math.min(maxTx, zTx));
+    zTy = Math.max(-maxTy, Math.min(maxTy, zTy));
+  };
+
+  const applyZoomTransform = () => {
+    if (!certModalImg) return;
+    clampPan();
+    certModalImg.style.transform = `translate3d(${zTx.toFixed(2)}px, ${zTy.toFixed(2)}px, 0) scale(${zScale.toFixed(3)})`;
+    certModalImg.classList.toggle('can-pan', zScale > 1.01);
+    if (certZoomReset) certZoomReset.textContent = `${Math.round(zScale * 100)}%`;
+  };
+
+  const zoomAtPoint = (nextScale, clientX, clientY) => {
+    if (!certModalStage) return;
+    const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextScale));
+    if (clamped === zScale) return;
+
+    const rect = certModalStage.getBoundingClientRect();
+    const cx = clientX - (rect.left + rect.width / 2);
+    const cy = clientY - (rect.top + rect.height / 2);
+
+    const ratio = clamped / zScale;
+    // Keep the exact pixel under the cursor stationary
+    zTx = cx - (cx - zTx) * ratio;
+    zTy = cy - (cy - zTy) * ratio;
+    zScale = clamped;
+    applyZoomTransform();
+  };
+
+  const resetZoom = () => {
+    zScale = 1;
+    zTx = 0;
+    zTy = 0;
+    applyZoomTransform();
   };
 
   const openCertModal = (card) => {
@@ -674,10 +731,10 @@
       }
     }
 
-    setCertZoom(false);
+    resetZoom();
     if (type === 'pdf') {
       certModalImg?.classList.add('is-hidden');
-      certZoomBtn?.classList.add('is-hidden');
+      certZoomGroup?.classList.add('is-hidden');
       if (certModalPdf) {
         certModalPdf.src = `${src}#view=FitH`;
         certModalPdf.classList.remove('is-hidden');
@@ -685,7 +742,7 @@
     } else {
       certModalPdf?.classList.add('is-hidden');
       if (certModalPdf) certModalPdf.src = '';
-      certZoomBtn?.classList.remove('is-hidden');
+      certZoomGroup?.classList.remove('is-hidden');
       if (certModalImg) {
         certModalImg.src = src;
         certModalImg.alt = card.dataset.certTitle || 'Certificate';
@@ -703,9 +760,67 @@
     certModal.classList.remove('is-open');
     certModal.setAttribute('aria-hidden', 'true');
     if (certModalPdf) certModalPdf.src = '';
-    setCertZoom(false);
+    resetZoom();
     document.body.style.overflow = '';
   };
+
+  // Mouse wheel zoom centered at cursor (Zalo Web style)
+  certModalStage?.addEventListener('wheel', (e) => {
+    if (certModalImg?.classList.contains('is-hidden')) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+    zoomAtPoint(zScale * factor, e.clientX, e.clientY);
+  }, { passive: false });
+
+  // Double-click quick toggle zoom at cursor
+  certModalImg?.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    if (zScale > 1.05) {
+      resetZoom();
+    } else {
+      zoomAtPoint(2.2, e.clientX, e.clientY);
+    }
+  });
+
+  // Drag to pan while zoomed in
+  certModalImg?.addEventListener('pointerdown', (e) => {
+    if (zScale <= 1.01) return;
+    isDragging = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragStartTx = zTx;
+    dragStartTy = zTy;
+    certModalImg.classList.add('is-dragging');
+    certModalImg.setPointerCapture(e.pointerId);
+  });
+
+  certModalImg?.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    zTx = dragStartTx + (e.clientX - dragStartX);
+    zTy = dragStartTy + (e.clientY - dragStartY);
+    applyZoomTransform();
+  });
+
+  const endDrag = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    certModalImg?.classList.remove('is-dragging');
+    if (e?.pointerId != null && certModalImg?.hasPointerCapture(e.pointerId)) {
+      certModalImg.releasePointerCapture(e.pointerId);
+    }
+  };
+  certModalImg?.addEventListener('pointerup', endDrag);
+  certModalImg?.addEventListener('pointercancel', endDrag);
+
+  // Toolbar zoom buttons (center of stage)
+  const zoomCenter = (factor) => {
+    if (!certModalStage) return;
+    const r = certModalStage.getBoundingClientRect();
+    zoomAtPoint(zScale * factor, r.left + r.width / 2, r.top + r.height / 2);
+  };
+  certZoomIn?.addEventListener('click', () => zoomCenter(1.25));
+  certZoomOut?.addEventListener('click', () => zoomCenter(1 / 1.25));
+  certZoomReset?.addEventListener('click', resetZoom);
 
   document.querySelectorAll('.cert-card[data-cert-src]').forEach((card) => {
     card.addEventListener('click', () => openCertModal(card));
@@ -715,14 +830,6 @@
         openCertModal(card);
       }
     });
-  });
-
-  certZoomBtn?.addEventListener('click', () => {
-    setCertZoom(!certModalImg?.classList.contains('is-zoomed'));
-  });
-
-  certModalImg?.addEventListener('click', () => {
-    setCertZoom(!certModalImg.classList.contains('is-zoomed'));
   });
 
   certModal?.querySelectorAll('[data-close-cert-modal]').forEach((el) => {
